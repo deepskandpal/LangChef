@@ -867,7 +867,7 @@
 "page": "Your first evaluation",
 "title": "Install — 2 minutes",
 "href": "start.html#install-2-minutes",
-"text": "uv is the only prerequisite. It fetches its own Python, so nothing is installed globally and no system package is touched. curl -LsSf https://astral.sh/uv/install.sh | sh # if you don't have it git clone https://github.com/deepskandpal/LangChef.git langchef cd langchef uv sync uv run langchef doctor Want to see the whole thing work before pointing it at your own app? The repository ships a small s"
+"text": "LangChef is on PyPI. It needs Python 3.12 or 3.13. pip install langchef langchef --version Or with uv , which fetches its own Python, so nothing is installed globally and no system package is touched. Name the Python version: left to choose, uv can pick 3.14, which LangChef does not support yet, and the install fails. curl -LsSf https://astral.sh/uv/install.sh | sh # if you don't have it uv tool i"
 },
 {
 "page": "Your first evaluation",

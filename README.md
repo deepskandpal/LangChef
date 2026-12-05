@@ -35,7 +35,7 @@ only against recorded responses).
 
 ---
 
-## Status — M4.75, 19 of 22 commands, 391 tests
+## Status — M4.75, 19 of 22 commands, 392 tests
 
 The whole loop runs: score a suite, choose what a person should label, take
 their labels back, report how far the judge can be trusted, compare two arms,
@@ -95,10 +95,12 @@ pip install langchef
 Or without installing anything permanently:
 
 ```sh
-uv run --with langchef langchef --version
+uv run --python 3.12 --with langchef langchef --version
 ```
 
-Python 3.12 or 3.13. Both are tested in CI on every push.
+Python 3.12 or 3.13. Both are tested in CI on every push. Name the version when
+you use uv: left to choose, it can pick 3.14, which is not supported yet, and
+the install fails.
 
 ### From source
 
@@ -121,7 +123,8 @@ uv run langchef doctor
 A green `doctor` means the interpreter is the pinned one, an expertise pack
 resolves, and no provider credential is sitting in your environment.
 
-Nothing is on PyPI yet — see [`docs/RESERVE-NAMES.md`](docs/RESERVE-NAMES.md).
+Releases go to PyPI from a version tag; [`docs/RESERVE-NAMES.md`](docs/RESERVE-NAMES.md)
+has how.
 
 To try the whole thing on an app whose failures are already known, run the
 [dogfood](dogfood/):

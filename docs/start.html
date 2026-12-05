@@ -95,28 +95,36 @@ it spent labelling. Ten minutes per change after that.</p>
   <strong>none of those four steps apply to you</strong>. There is nothing to calibrate, because
   comparing against a known answer is arithmetic rather than judgement. Your version of this
   walkthrough is steps 1, 7, 8 and 9: collect examples, have the experiment designed, run it, read
-  it out. That path is designed and not yet shipped
-  (<a href="https://github.com/deepskandpal/LangChef/issues/14">#14</a>); the comparison, the detection limit and the
-  pre-registration it depends on all exist today.</p>
+  it out. That path is not wired up yet: the reader for your own file and the per-task metrics are
+  in the package (<a href="https://github.com/deepskandpal/LangChef/issues/19">#19</a>, <a href="https://github.com/deepskandpal/LangChef/issues/21">#21</a>), but no
+  command uses them. The comparison, the detection limit and the pre-registration it depends on all
+  exist today.</p>
   <p><a href="index.html#which-of-these-are-you">Which one am I?</a></p>
 </div>
 
 <h2 id="install-2-minutes">Install — 2 minutes</h2>
 
-<p><a href="https://docs.astral.sh/uv/">uv</a> is the only prerequisite. It fetches its own Python,
-so nothing is installed globally and no system package is touched.</p>
+<p>LangChef is on PyPI. It needs Python 3.12 or 3.13.</p>
+
+<pre><code>pip install langchef
+langchef --version</code></pre>
+
+<p>Or with <a href="https://docs.astral.sh/uv/">uv</a>, which fetches its own Python, so nothing is
+installed globally and no system package is touched. Name the Python version: left to choose, uv
+can pick 3.14, which LangChef does not support yet, and the install fails.</p>
 
 <pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh   <span class="c"># if you don't have it</span>
-
-git clone https://github.com/deepskandpal/LangChef.git langchef
-cd langchef
-uv sync
-uv run langchef doctor</code></pre>
+uv tool install --python 3.12 langchef
+langchef --version</code></pre>
 
 <p>Want to see the whole thing work before pointing it at your own app? The repository ships a small
-search app with faults deliberately planted in it, so you can watch the tool find them:</p>
+search app with faults deliberately planted in it, so you can watch the tool find them. That one
+needs the source:</p>
 
-<pre><code>uv run python -m dogfood.build
+<pre><code>git clone https://github.com/deepskandpal/LangChef.git langchef
+cd langchef
+uv sync
+uv run python -m dogfood.build
 uv run pytest tests/test_dogfood.py -v</code></pre>
 
 <h2 id="words-used-on-this-page">Words used on this page</h2>
