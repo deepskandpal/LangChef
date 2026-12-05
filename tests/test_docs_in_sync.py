@@ -17,6 +17,15 @@ def test_agent_contract_markdown_is_not_stale():
     assert proc.returncode == 0, proc.stderr
 
 
+def test_site_build_does_not_read_the_clock():
+    """``build_docs.py --check`` compares the rebuilt site byte for byte with the committed
+    one, so anything taken from the clock fails every pull request once the date moves on.
+    The footer's year did, and would have turned CI red on 1 January 2027."""
+    source = (ROOT / "scripts" / "build_docs.py").read_text(encoding="utf-8")
+    for clock in ("datetime", "date.today", "time.time", "localtime", "gmtime", "strftime"):
+        assert clock not in source, f"scripts/build_docs.py reads the clock ({clock})"
+
+
 def test_decisions_file_records_all_nine():
     text = (ROOT / "DECISIONS.md").read_text(encoding="utf-8")
     for n in range(1, 10):

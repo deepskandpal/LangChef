@@ -21,7 +21,6 @@ import html
 import json
 import re
 import sys
-from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +33,12 @@ from langchef.core.exits import REASON, Exit  # noqa: E402
 
 REPO = "https://github.com/deepskandpal/LangChef"
 BLOB = f"{REPO}/blob/main"
+
+# The footer's copyright year: the year of first publication, written down rather
+# than read from the clock. ``--check`` compares the rebuilt site byte for byte with
+# the committed one, so a clock-derived year would turn every pull request red on
+# 1 January until somebody rebuilt and committed the site.
+COPYRIGHT_YEAR = "2026"
 
 # Three groups, because they answer three different questions. Guide is "how do
 # I use this", Reference is "how does it work and what may I change", Project is
@@ -161,7 +166,6 @@ def shell(page: str, title: str, body: str, description: str) -> str:
         f'      <a href="{href}"{' class="here"' if title == here else ""}>{title}</a>'
         for href, title in heads
     )
-    year = datetime.now(UTC).strftime("%Y")
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -197,9 +201,9 @@ def shell(page: str, title: str, body: str, description: str) -> str:
 <footer class="site">
   <div class="shell">
     <span>LangChef {__version__} — Apache-2.0</span>
-    <span>An installed eval engineer.</span>
+    <span>LangChef, your eval stack for your AI applications.</span>
     <span><a href="{REPO}">Source</a></span>
-    <span>&copy; {year} Deepak Kandpal</span>
+    <span>&copy; {COPYRIGHT_YEAR} Deepanshu Kandpal</span>
   </div>
 </footer>
 <script src="search.js" defer></script>
@@ -341,11 +345,12 @@ has nothing to do with judging:</p>
 
 <div class="callout warn">
   <span class="k">Being straight about what is built</span>
-  <p>Today the tool runs the free-text path end to end. The hard-target path is designed and not
-  yet shipped: bringing your own rows of input and target is
-  <a href="@@repo@@/issues/14">#14</a>, and it is blocked on one decision that has to be made before
-  any statistics are written. The paired comparison, the detection limit and the pre-registration
-  all exist now and are task-agnostic. What is missing is the loader and the per-task metrics.</p>
+  <p>Today the tool runs the free-text path end to end. The hard-target path is half built: the
+  reader for your own CSV or Parquet (<a href="@@repo@@/issues/19">#19</a>) and the retrieval metrics
+  with their paired comparison (<a href="@@repo@@/issues/21">#21</a>) are in the package and tested,
+  but no command uses them yet, so a hard-target dataset cannot be run from the command line. The
+  paired comparison, the detection limit and the pre-registration all exist now and are
+  task-agnostic.</p>
 </div>
 
 <h2>Four ways this goes wrong</h2>
@@ -486,28 +491,36 @@ it spent labelling. Ten minutes per change after that.</p>
   <strong>none of those four steps apply to you</strong>. There is nothing to calibrate, because
   comparing against a known answer is arithmetic rather than judgement. Your version of this
   walkthrough is steps 1, 7, 8 and 9: collect examples, have the experiment designed, run it, read
-  it out. That path is designed and not yet shipped
-  (<a href="@@repo@@/issues/14">#14</a>); the comparison, the detection limit and the
-  pre-registration it depends on all exist today.</p>
+  it out. That path is not wired up yet: the reader for your own file and the per-task metrics are
+  in the package (<a href="@@repo@@/issues/19">#19</a>, <a href="@@repo@@/issues/21">#21</a>), but no
+  command uses them. The comparison, the detection limit and the pre-registration it depends on all
+  exist today.</p>
   <p><a href="index.html#which-of-these-are-you">Which one am I?</a></p>
 </div>
 
 <h2>Install — 2 minutes</h2>
 
-<p><a href="https://docs.astral.sh/uv/">uv</a> is the only prerequisite. It fetches its own Python,
-so nothing is installed globally and no system package is touched.</p>
+<p>LangChef is on PyPI. It needs Python 3.12 or 3.13.</p>
+
+<pre><code>pip install langchef
+langchef --version</code></pre>
+
+<p>Or with <a href="https://docs.astral.sh/uv/">uv</a>, which fetches its own Python, so nothing is
+installed globally and no system package is touched. Name the Python version: left to choose, uv
+can pick 3.14, which LangChef does not support yet, and the install fails.</p>
 
 <pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh   <span class="c"># if you don't have it</span>
-
-git clone @@repo@@.git langchef
-cd langchef
-uv sync
-uv run langchef doctor</code></pre>
+uv tool install --python 3.12 langchef
+langchef --version</code></pre>
 
 <p>Want to see the whole thing work before pointing it at your own app? The repository ships a small
-search app with faults deliberately planted in it, so you can watch the tool find them:</p>
+search app with faults deliberately planted in it, so you can watch the tool find them. That one
+needs the source:</p>
 
-<pre><code>uv run python -m dogfood.build
+<pre><code>git clone @@repo@@.git langchef
+cd langchef
+uv sync
+uv run python -m dogfood.build
 uv run pytest tests/test_dogfood.py -v</code></pre>
 
 <h2>Words used on this page</h2>
@@ -1044,8 +1057,9 @@ still a "did quality hold" question, and still wants its tolerance fixed before 
 </tbody></table></div>
 
 <p>The per-task metrics themselves, recall@k, MRR, nDCG for retrieval and accuracy, precision,
-recall and F1 for classification, are computed from your targets rather than judged. They are
-designed and not yet shipped: see <a href="@@repo@@/issues/14">#14</a>.</p>
+recall and F1 for classification, are computed from your targets rather than judged. The
+retrieval metrics are in the package (<a href="@@repo@@/issues/21">#21</a>), but no command reports
+them yet.</p>
 
 <h2>When the tool refuses</h2>
 

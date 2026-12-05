@@ -146,11 +146,12 @@ has nothing to do with judging:</p>
 
 <div class="callout warn">
   <span class="k">Being straight about what is built</span>
-  <p>Today the tool runs the free-text path end to end. The hard-target path is designed and not
-  yet shipped: bringing your own rows of input and target is
-  <a href="https://github.com/deepskandpal/LangChef/issues/14">#14</a>, and it is blocked on one decision that has to be made before
-  any statistics are written. The paired comparison, the detection limit and the pre-registration
-  all exist now and are task-agnostic. What is missing is the loader and the per-task metrics.</p>
+  <p>Today the tool runs the free-text path end to end. The hard-target path is half built: the
+  reader for your own CSV or Parquet (<a href="https://github.com/deepskandpal/LangChef/issues/19">#19</a>) and the retrieval metrics
+  with their paired comparison (<a href="https://github.com/deepskandpal/LangChef/issues/21">#21</a>) are in the package and tested,
+  but no command uses them yet, so a hard-target dataset cannot be run from the command line. The
+  paired comparison, the detection limit and the pre-registration all exist now and are
+  task-agnostic.</p>
 </div>
 
 <h2 id="four-ways-this-goes-wrong">Four ways this goes wrong</h2>
@@ -257,7 +258,7 @@ LangChef is the thing that decides what to measure and whether the answer means 
 <a href="integrations.html">integrations</a>.</p>
 
 <div class="callout warn">
-  <span class="k">Pre-alpha — version 0.1.0</span>
+  <span class="k">Pre-alpha — version 0.1.1</span>
   <p>19 of 22 commands are live. The workspace format and command surface still move;
   the exit codes are the part meant to be stable. The
   <a href="https://github.com/deepskandpal/LangChef/blob/main/TRACKER.md">tracker</a> has what is done and what is open.</p>
@@ -269,10 +270,10 @@ LangChef is the thing that decides what to measure and whether the answer means 
 
 <footer class="site">
   <div class="shell">
-    <span>LangChef 0.1.0 — Apache-2.0</span>
-    <span>An installed eval engineer.</span>
+    <span>LangChef 0.1.1 — Apache-2.0</span>
+    <span>LangChef, your eval stack for your AI applications.</span>
     <span><a href="https://github.com/deepskandpal/LangChef">Source</a></span>
-    <span>&copy; 2026 Deepak Kandpal</span>
+    <span>&copy; 2026 Deepanshu Kandpal</span>
   </div>
 </footer>
 <script src="search.js" defer></script>
