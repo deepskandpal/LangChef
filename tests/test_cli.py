@@ -2,6 +2,8 @@
 
 import json
 import os
+import tomllib
+from pathlib import Path
 
 from langchef import __version__
 from langchef.core.contract import COMMANDS
@@ -21,6 +23,14 @@ def test_version_matches_the_package(run_cli):
     code, payload, _ = run_cli("--version")
     assert code == 0
     assert payload == {"name": "langchef", "version": __version__}
+
+
+def test_package_version_matches_pyproject():
+    """A release bumps two places. The tag is checked against pyproject only, so a
+    stale ``__version__`` would ship a wheel whose ``--version`` names the last one."""
+    pyproject = Path(__file__).resolve().parents[1] / "pyproject.toml"
+    declared = tomllib.loads(pyproject.read_text(encoding="utf-8"))["project"]["version"]
+    assert __version__ == declared
 
 
 def test_contract_is_the_same_document_the_code_holds(run_cli):

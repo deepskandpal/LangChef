@@ -197,9 +197,9 @@ def shell(page: str, title: str, body: str, description: str) -> str:
 <footer class="site">
   <div class="shell">
     <span>LangChef {__version__} — Apache-2.0</span>
-    <span>An installed eval engineer.</span>
+    <span>LangChef, your eval stack for your AI applications.</span>
     <span><a href="{REPO}">Source</a></span>
-    <span>&copy; {year} Deepak Kandpal</span>
+    <span>&copy; {year} Deepanshu Kandpal</span>
   </div>
 </footer>
 <script src="search.js" defer></script>

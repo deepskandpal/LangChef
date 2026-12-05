@@ -1,59 +1,41 @@
 # LangChef
 
-**You changed the model, the retriever, or the fine-tune. Is the app better or
-worse?**
+**LangChef, your eval stack for your AI applications.**
 
-Most teams shipping an LLM feature cannot answer that with a straight face.
-LangChef is a command-line tool that answers it properly — and, just as often,
-tells you honestly that your test set was never big enough to tell.
+A command-line tool, pre-alpha. You run two versions of your app on the same
+test cases, and it tells you whether the difference between them is real. It
+runs offline: the default judge is a deterministic word-overlap check, so no API
+key and no model are needed. Today it handles answers judged pass/fail, with the
+test cases in JSONL.
 
-It is built for the engineer who maintains a retrieval app, a classifier or an
-agent, has no evaluation background, and has no evaluation team to ask. Your
-provider retires the model you shipped on; you swap an embedding model; you
-distil to a fine-tuned small model to cut the bill. Same question every time.
-You label about forty examples once, and from then on it tells you whether your
-judge can be trusted, and whether each change was a real regression, a real
-improvement, or noise.
+**What works today**
+
+- **A paired before/after verdict.** `langchef compare` pairs the two versions'
+  judged results example by example and calls the change a regression, an
+  improvement or inconclusive, with the exact McNemar p-value printed beside it.
+- **The detection limit on every null.** When the answer is inconclusive, it
+  prints the smallest change this test set could have caught.
+- **`power` before spending.** `langchef power` says whether a test set is big
+  enough for the change you care about, with no workspace needed.
+- **Pre-registration enforced by exit codes.** A readout with no approved
+  design, an unapproved or edited rubric, or a comparison across moved model
+  pins stops with a non-zero exit (2 or 5) instead of printing a number.
+- **Judge calibration against your labels.** Cohen's kappa, true and false
+  positive rates, and `calibrate diff` for a revised rubric. Read it with care:
+  `label plan` picks the examples the judge was least sure of, so today the
+  report describes those forty rows, not your judge as a whole.
+
+**Not yet:** anything that runs on a schedule or watches production; reading
+your own labelled spreadsheet (the `[dataset]` config is parsed, but no command
+uses it yet); a live run with a real model as the judge (that path is tested
+only against recorded responses).
 
 **Documentation: <https://langchef.dev/>** — start with
 [your first evaluation](https://langchef.dev/start.html).
 
-**Already have a labelled test set in a spreadsheet?** Point at it instead:
-[bring your own data](https://langchef.dev/byod.html). Name
-the columns in `evals/config.toml` and start. For classification, retrieval and
-reranking there is no rubric to write and nothing to label, because those have a
-hard target — so setup is minutes rather than an afternoon. The trade is honest
-and stated on that page: with a hard target there is no judge to calibrate, so
-what you get is the paired comparison, the detection limit and the experiment
-discipline rather than "the judge you can trust".
-
-### The three mistakes it exists to prevent
-
-**Trusting a grader nobody graded.** Your judge marks 95% of answers good. If
-only 5% of your answers are genuinely bad, a judge that marks *everything* good
-scores 95% too — and from that number alone you cannot tell them apart.
-
-**Reading meaning into a three-point swing.** 83% to 80% on ninety examples is
-well inside what randomness produces. Nothing in a spreadsheet says so.
-
-**Comparing two runs measured differently.** Edit the grading prompt between
-runs and the two numbers were never measuring the same thing — but they still
-line up on a chart.
-
-**Averaging retrieval and generation into one number.** When quality drops after
-an embedding swap, one pass rate cannot tell you whether the generator got worse
-or is being handed worse context. Those have different fixes.
-
-Every product in this market is capable and most of them are cheap. They also
-all assume a human eval engineer exists to design the rubrics, interpret the
-numbers and maintain the suites. Below a certain size that person does not
-exist, which is why only about a third of teams running AI in production
-evaluate it online at all. LangChef is the missing person, not another
-dashboard.
-
 ---
 
-## Status — M4.75, 18 of 22 commands, 279 tests
+## Status — M4.75, 19 of 22 commands, 391 tests
 
 The whole loop runs: score a suite, choose what a person should label, take
 their labels back, report how far the judge can be trusted, compare two arms,
@@ -98,7 +80,7 @@ deterministic, so a fresh clone runs the entire flow on any machine.
   last property is the point: the tool does not claim to find what it cannot
 
 **Not built yet** — production connectors and sampling, scheduling and
-unattended operation, eval suites and triage, experiment pre-registration. See
+unattended operation, eval suites and triage. See
 the roadmap below and [`docs/AGENT-CONTRACT.md`](docs/AGENT-CONTRACT.md) for
 where each command lands.
 

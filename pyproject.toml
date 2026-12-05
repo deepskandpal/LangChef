@@ -1,12 +1,12 @@
 [project]
 name = "langchef"
-version = "0.1.0"
-description = "An installed eval engineer — a scheduled agent that maintains online evals and experiment analysis on infrastructure you already own."
+version = "0.1.1"
+description = "LangChef, your eval stack for your AI applications."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.14"
-authors = [{ name = "Deepak Kandpal" }]
+authors = [{ name = "Deepanshu Kandpal" }]
 keywords = ["evaluation", "llm-as-judge", "judge-calibration", "experimentation", "agents", "mlops"]
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
